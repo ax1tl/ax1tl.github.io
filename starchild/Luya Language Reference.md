@@ -63,23 +63,28 @@ Worked example: **ikolei** (old) = *i* · *ko* · *lei*
 
 | Affix | Position | Meaning | Examples |
 | --- | --- | --- | --- |
-| -n | suffix | relative | ya → *yan* (above); ko → *kon* (time) |
-| -ni | suffix | possessing | *i* + *ni* → *ini* (center); with / possess = *ni* |
+| e- | prefix | of an object | *eko* (flowing), *esol* (warm) |
 | i- | prefix | of a person, someone else | *ikon* (age), *iluia* (love) |
 | y- | prefix | of oneself; *y* alone means “I” | *ykon (my age)* |
 | o- | prefix | negative / opposite | *osol* (moon), *olum* (dark), *oni* (without) |
 | u- | prefix | double negative (oo) that must not collapse | *uni* = o(oni) |
 | ro- | prefix | artificial / digital | *rolua* (robot), *royelei* (reflection) |
+| -n | suffix | relative | ya → *yan* (above); ko → *kon* (time) |
+| -ni | suffix | possessing | *i* + *ni* → *ini* (center); with / possess = *ni* |
 | -d | suffix | plural | *luiad* (people) |
 | -tiel | suffix | the most common action of that noun | *okutiel*, *aritiel* |
 
 **Notes**
-
 - *u* exists because *oo* would cancel to nothing. It acts as a separator, treating the word as o\[o + word\], so the double negation stays visible.
 - *Love* is *iluia*, “a property of a person as a person”: everyone inherently has it.
 - Some roots are borrowed from Latin: eye *oku*, ear *ari*, mouth *ori*, nose *nas*, hand *man*, foot *pes*.
 
 **Joining rule.** When two words form a compound, the first drops its final consonant and the second stays whole: *nul* + *yan* → *nuyan*, *yel* + *lei* → *yelei*, *i* + *olum* → *iolum*. Two forms are frozen and keep their older shapes: *luya* (star) and *solya* (yellow).
+
+**Root Order rule.** The root order is determined by the adjective root. Descriptive, comparative, and proper adjectives are placed first. Superlative and predicate adjectives, along with adjectives that deal with position and order, are placed after. If a word is to be created with all three roots, the first root is dropped and described within the sentence instead.
+
+*nul* (noun) + *yun* (positional adjective) → *nuyun*
+*nyel* (descriptive adjective) + *nuyu* → *nyelu*
 
 ## 6. Vocabulary
 
@@ -156,7 +161,7 @@ Most colors are described by things in the world. *Nul* (world) + *yan* (above) 
 | World | nul | ᨔᨉᨀ |  |
 | Sky / blue | nuyan | ᨔᨉᨑᨙᨊᨔ | nul + yan |
 | Ocean | nuyu | ᨔᨉᨑᨙᨉ | world bottom |
-| Water | nyelu | ᨔᨑᨙᨈᨀᨉ | nyel (relative left, “small”) + ocean |
+| Water | nyelu |  | nyel (relative left, “small”) + ocean |
 | Green / grass | nuin | ᨔᨉᨑᨔ |  |
 | Yellow | solya | ᨎᨆᨀᨑᨙᨊ | sol + ya (sun above) |
 | Magenta | ilum | ᨑᨀᨉᨖ | i + lum (the personification of light; from love) |
@@ -246,4 +251,10 @@ The order follows left–center–right: the doer on the left, the action in the
 | luia oaritiel nul | A person does not listen to the world. |
 | kolei luiad aritiel nul ka luia | People will listen to the world for a person. |
 
-The [Luya Word Builder](https://claude.ai/artifact/MNeHRBCD4juWjSRTgt3LgX) has a Sentences tab that assembles these. Still open: adjective placement, questions, and pronouns beyond *y*.
+The [Luya Word Builder](luya.html) has a Sentences tab that assembles these. Still open: adjective placement, questions, and pronouns beyond *y*.
+
+## 11. Extra terms and broken ideas
+
+"pestiel nul" means foot action (kick) the world -> jump
+rolum  ᨂᨆᨀᨉᨖ  — artificial (light)
+nuyun  ᨔᨉᨑᨙᨉᨔ  — world + below -> ground

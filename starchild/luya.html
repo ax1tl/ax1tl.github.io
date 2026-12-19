@@ -8,7 +8,7 @@
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+Buginese&display=swap">
         <style>
             :root{--window:100vw;--master-padding:5em;--text:#fff;--tagline_text:#fff8;--sb_header:#fffa;--sb_link:#fff;--sb_link_hover:#0002;--white:#fff;--red:#f42;--black:#223}
-            html{-ms-overflow-style:none;scrollbar-width:none;font-family:'JetBrains Mono',monospace;background-color:#000;background-image:url('images/bg5.jpg');background-size:cover;background-attachment:fixed;background-repeat:no-repeat;background-position:center center}
+            html{-ms-overflow-style:none;scrollbar-width:none;font-family:'JetBrains Mono',monospace;background-color:#000;background-image:url('../images/bg5.jpg');background-size:cover;background-attachment:fixed;background-repeat:no-repeat;background-position:center center}
             html::-webkit-scrollbar{display:none}
             body{margin:0;padding:var(--master-padding);padding-top:calc(var(--master-padding) - 1.5em);overflow-x:hidden;color:var(--text)}
             *::selection{background-color:#fff2;text-shadow:0 0 10px}
@@ -53,7 +53,7 @@
     </head>
     <body>
         <div class="inwrap">
-            <h1 class="reveal">luya<a href="#">[.builder]</a> <span id="tagline">stack roots, prefixes and suffixes. click a chip to remove it.</span></h1>
+            <h1 class="reveal">luya<a href="#">.builder</a> <span id="tagline">blehhhhhhh</span></h1>
             <div class="parent">
                 <div class="sidebar reveal" style="--i:1"><div class="sb_header">:mode</div>
                 <div class="tabs"><div class="sb_link_container"><button id="t1" class="on">words</button></div><div class="sb_link_container"><button id="t2">sentences</button></div></div></div>
@@ -72,9 +72,10 @@
                             <div class="m" id="ob"></div><div id="om"></div><div id="on"></div>
                             <div class="row"><button id="save">Save to list</button><button id="clr">Reset</button></div>
                         </div>
-                        <div class="m_header">:saved words</div><textarea id="list" readonly placeholder=":saved words appear here"></textarea>
+                        <div class="m_header">:saved words</div><textarea id="list" readonly placeholder="saved words appear here"></textarea>
                         <div class="row"><button id="cp">Copy list</button></div>
-                        <p class="m">Joining rule: the first word drops its final consonant and the second stays whole (<code>nul + yan</code> → <code>nuyan</code>). Frozen exceptions: luya, solya.</p>
+                        <p class="m">Joining rule: the first word drops its final consonant and the second stays whole (<code>nul + yan</code> → <code>nuyan</code>). Frozen exceptions: luya, solya, nyelu.</p>
+                        <p class="m">Root order rule: the root order is determined by the adjective root. Descriptive, comparative, and proper adjectives are placed first. Superlative and predicate adjectives, along with adjectives that deal with position and order, are placed after. (<code>lum + yan</code> → <code>luya</code> where <code>lum</code> is the noun root and <code>yan</code> is the positional adjective root).</p>
                     </section>
                     <section id="p2" hidden>
                         <div class="card" style="margin-top:0"><span style="color:var(--red)">:draft formula</span><br><code>[Time] Subject Action [Object] [ka Beneficiary]</code>
@@ -93,16 +94,18 @@
             </div>
         </div>
         <datalist id="roots"></datalist><datalist id="nouns"></datalist>
-        <div id="version">built with love - luya word builder</div>
+        <div id="version">built with love</div>
         <script>
             var M={a:"\u1a0a",e:"\u1a08",o:"\u1a06",u:"\u1a09",i:"\u1a11",y:"\u1a11\u1a19",k:"\u1a0b",h:"\u1a04",s:"\u1a0e",z:"\u1a13",p:"\u1a07",b:"\u1a05",q:"\u1a12",d:"\u1a0f",m:"\u1a16",n:"\u1a14",f:"\u1a0c",v:"\u1a0d",t:"\u1a03",l:"\u1a00",r:"\u1a02"};
             function sc(w){return Array.from(w).map(function(c){return M[c]||c}).join("")}
-            var V={lum:"light",sol:"sun",ya:"top",yu:"bottom",yan:"above",yun:"below",yel:"left",lei:"right",ini:"center",ko:"time",kon:"time (relative)",luia:"person",lua:"being",nul:"world",oku:"eye",ari:"ear",ori:"mouth",nas:"nose",man:"hand",pes:"foot",re:"new",ka:"for",ni:"with",fi:"or",soz:"worm",a:"positive",o:"negative",i:"person"};
+           
+            var V={lum:"light",sol:"sun",ya:"top",yu:"bottom",yan:"above",yun:"below",yel:"left",lei:"right",ini:"center",ko:"time",kon:"time (relative)",luia:"person",lua:"being",nul:"world",oku:"eye",ari:"ear",ori:"mouth",nas:"nose",man:"hand",pes:"foot",re:"new",ka:"for",ni:"with",fi:"or",soz:"worm",a:"positive",o:"negative"};
             var K={luya:"star",olum:"dark",osol:"moon",iluia:"love",oluia:"no one",rolua:"robot",royelei:"reflection",yelei:"same",koini:"present",ikon:"age",ikoyel:"young",ikoini:"middle aged",ikolei:"old",okon:"stop",iokon:"wait",iolum:"fear",oni:"without",uni:"emphatic with (not without)",nuyan:"sky / blue",nuyu:"ocean",nyelu:"water",nuin:"grass / green",solya:"yellow",onul:"black",luiad:"people",luian:"self",ilum:"magenta",aritiel:"listen",oluiakanul:"animal",onyelu:"anti-water",koyel:"past",kolei:"future"};
-            var FZ={"lum+yan":"luya","lum+ya":"luya","sol+yan":"solya","sol+ya":"solya"};
-            var PF={i:["i","of a person"],o:["o","opposite of"],u:["u","double negative of"],ro:["ro","artificial"],y:["y","my / self"]};
+            var FZ={"lum+yan":"luya","lum+ya":"luya","sol+yan":"solya","sol+ya":"solya","nyel+nuyu":"nyelu"};
+            var PF={e:["e","of an object"],i:["i","of a person"],o:["o","opposite of"],u:["u","double negative of"],ro:["ro","artificial"],y:["y","my / self"]};
             var SF={n:"relative",ni:"possessing",d:"plural",tiel:"action of"};
             var pre=[],suf=[],saved=[];
+           
             function $(i){return document.getElementById(i)}
             function g(x){return V[x]||K[x]||x}
             function clip(w){return /[aeiouy]$/.test(w)?w:w.slice(0,-1)}
