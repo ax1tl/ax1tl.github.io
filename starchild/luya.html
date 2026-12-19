@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <title>luya.builder</title>
+        <meta name="theme-color" content="#ff4422">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+Buginese&display=swap">
+        <style>
+            :root{--window:100vw;--master-padding:5em;--text:#fff;--tagline_text:#fff8;--sb_header:#fffa;--sb_link:#fff;--sb_link_hover:#0002;--white:#fff;--red:#f42;--black:#223}
+            html{-ms-overflow-style:none;scrollbar-width:none;font-family:'JetBrains Mono',monospace;background-color:#000;background-image:url('images/bg5.jpg');background-size:cover;background-attachment:fixed;background-repeat:no-repeat;background-position:center center}
+            html::-webkit-scrollbar{display:none}
+            body{margin:0;padding:var(--master-padding);padding-top:calc(var(--master-padding) - 1.5em);overflow-x:hidden;color:var(--text)}
+            *::selection{background-color:#fff2;text-shadow:0 0 10px}
+            h1{font-size:2em;margin:.67em 0}
+            #tagline{font-size:.5em;color:var(--tagline_text);font-weight:normal}
+            a:link,a:visited{color:var(--red);background-color:#f420;text-decoration:none;font-weight:bold;transition:all .25s ease}
+            a:hover{background-color:#f42;color:#223}
+            .parent{display:grid;grid-template-columns:repeat(5,1fr);gap:2em}
+            .sidebar{grid-column:span 1;border-top:1px solid #fff3;align-self:start}
+            .main{grid-column:span 4;border-top:1px solid #fff3;min-width:0}
+            .sb_header,.m_header{font-size:1.5em;color:var(--sb_header);margin-bottom:.4em}
+            .m_header{font-size:1.1em;margin:1.2em 0 .4em}
+            .main>section>.m_header:first-child{margin-top:.6em}
+            .sb_link_container{margin-left:1em;width:80%;box-shadow:0 0 0 #fff,0 0 0 #fff3;transition:all 1s ease}
+            .sb_link_container:hover{background-color:var(--sb_link_hover);width:90%;box-shadow:-2px 0 0 #fff,-4px 0 0 #fff3;text-shadow:0 0 10px #fff8;transition:all .25s ease}
+            .tabs button{all:unset;cursor:pointer;display:block;width:100%;color:var(--sb_link);padding:.15em 0}
+            .tabs button.on{color:var(--red);font-weight:bold}
+            button,input,select,textarea{font:inherit;color:var(--text);background:#0007;border:1px solid #fff3;border-radius:2px;padding:6px 10px;transition:all .25s ease}
+            input:focus,select:focus,textarea:focus{outline:none;border-color:var(--red)}
+            .row button,.row .chain span{cursor:pointer}
+            .row button:hover{background:#f42;color:#223;border-color:#f42}
+            input,textarea{width:100%;box-sizing:border-box}
+            input[type=checkbox]{width:auto}
+            .row{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0;align-items:center}
+            .g{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+            label{font-size:.85em;color:var(--tagline_text);display:block;margin-bottom:3px}
+            .card{border-left:1px solid #fff3;backdrop-filter:blur(12px);padding:14px 18px;margin-top:14px;background:#0004}
+            .w{font-size:2em;font-weight:600;letter-spacing:-.05em;text-shadow:0 0 36px #fff2}
+            .sc{font-size:2.2em;font-family:"Noto Sans Buginese","Leelawadee UI",sans-serif;line-height:1.5;word-break:break-all;color:var(--red);text-shadow:0 0 10px #f428}
+            .m{color:var(--tagline_text)}.n{color:var(--red);font-size:.9em;margin:.3em 0}
+            .chain span{background:var(--red);color:var(--black);padding:1px 9px;border-radius:2px}
+            textarea{min-height:90px}
+            code{background:#f422;color:var(--red);padding:1px 6px;border-radius:2px}
+            #version{position:fixed;left:1.5em;bottom:1.1em;z-index:-10;color:#fff3}
+            [hidden]{display:none}
+            .reveal{animation:rise .9s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:calc(var(--i,0)*120ms)}
+            @keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+            @media(max-width:1390px){.parent{grid-template-columns:repeat(3,1fr)}.main{grid-column:span 2}.sb_link_container{width:70%}.sb_link_container:hover{width:80%}}
+            @media(max-width:930px){:root{--master-padding:1.5em}.parent{grid-template-columns:1fr}.sidebar{border-top:none}.main,.sidebar{grid-column:auto}.g{grid-template-columns:1fr}.sb_link_container:hover{width:90%}}
+            @media(prefers-reduced-motion:reduce){.reveal{animation:none}}
+        </style>
+    </head>
+    <body>
+        <div class="inwrap">
+            <h1 class="reveal">luya<a href="#">[.builder]</a> <span id="tagline">stack roots, prefixes and suffixes. click a chip to remove it.</span></h1>
+            <div class="parent">
+                <div class="sidebar reveal" style="--i:1"><div class="sb_header">:mode</div>
+                <div class="tabs"><div class="sb_link_container"><button id="t1" class="on">words</button></div><div class="sb_link_container"><button id="t2">sentences</button></div></div></div>
+                <div class="main reveal" style="--i:2">
+                    <section id="p1">
+                        <div class="m_header">:prefixes (in order)</div>
+                        <div class="row" id="pb"></div><div class="row chain" id="pc"></div>
+                        <div class="g">
+                            <div><label for="a">Root A</label><input id="a" list="roots" placeholder="e.g. lum" autocomplete="off"></div>
+                            <div><label for="b">Root B (optional, compound)</label><input id="b" list="roots" placeholder="e.g. yan" autocomplete="off"></div>
+                        </div>
+                        <div class="m_header">:suffixes (in order)</div>
+                        <div class="row" id="sb"></div><div class="row chain" id="sc2"></div>
+                        <div class="m_header">:result</div><div class="card" style="margin-top:6px">
+                            <div class="w" id="ow">—</div><div class="sc" id="os"></div>
+                            <div class="m" id="ob"></div><div id="om"></div><div id="on"></div>
+                            <div class="row"><button id="save">Save to list</button><button id="clr">Reset</button></div>
+                        </div>
+                        <div class="m_header">:saved words</div><textarea id="list" readonly placeholder=":saved words appear here"></textarea>
+                        <div class="row"><button id="cp">Copy list</button></div>
+                        <p class="m">Joining rule: the first word drops its final consonant and the second stays whole (<code>nul + yan</code> → <code>nuyan</code>). Frozen exceptions: luya, solya.</p>
+                    </section>
+                    <section id="p2" hidden>
+                        <div class="card" style="margin-top:0"><span style="color:var(--red)">:draft formula</span><br><code>[Time] Subject Action [Object] [ka Beneficiary]</code>
+                            <p class="m" style="margin:.5em 0 0">Read left to right: the doer sits on the left, the receiver on the right, the action in the center. Time is marked first (<i>koyel</i> past, <i>kolei</i> future, unmarked = present). Actions are noun + <i>tiel</i>. Negate with <i>o-</i> on the action.</p></div>
+                            <div class="g" style="margin-top:12px">
+                                <div><label for="tm">Time</label><select id="tm"><option value="">present (unmarked)</option><option value="koyel">past (koyel)</option><option value="kolei">future (kolei)</option></select></div>
+                                <div><label for="sj">Subject</label><input id="sj" list="nouns" placeholder="luia" autocomplete="off"></div>
+                                <div><label for="ac2">Action root (+ tiel)</label><input id="ac2" list="roots" placeholder="ari" autocomplete="off"></div>
+                                <div><label for="ob2">Object</label><input id="ob2" list="nouns" placeholder="nul" autocomplete="off"></div>
+                                <div><label for="bn">Beneficiary (after ka)</label><input id="bn" list="nouns" placeholder="luia" autocomplete="off"></div>
+                                <div><label>&nbsp;</label><label style="color:var(--fg)"><input type="checkbox" id="ng" style="width:auto"> negate action</label></div>
+                            </div>
+                            <div class="card"><div class="w" id="sw">—</div><div class="sc" id="ss"></div><div class="m" id="sg"></div></div>
+                    </section>
+                </div>
+            </div>
+        </div>
+        <datalist id="roots"></datalist><datalist id="nouns"></datalist>
+        <div id="version">built with love - luya word builder</div>
+        <script>
+            var M={a:"\u1a0a",e:"\u1a08",o:"\u1a06",u:"\u1a09",i:"\u1a11",y:"\u1a11\u1a19",k:"\u1a0b",h:"\u1a04",s:"\u1a0e",z:"\u1a13",p:"\u1a07",b:"\u1a05",q:"\u1a12",d:"\u1a0f",m:"\u1a16",n:"\u1a14",f:"\u1a0c",v:"\u1a0d",t:"\u1a03",l:"\u1a00",r:"\u1a02"};
+            function sc(w){return Array.from(w).map(function(c){return M[c]||c}).join("")}
+            var V={lum:"light",sol:"sun",ya:"top",yu:"bottom",yan:"above",yun:"below",yel:"left",lei:"right",ini:"center",ko:"time",kon:"time (relative)",luia:"person",lua:"being",nul:"world",oku:"eye",ari:"ear",ori:"mouth",nas:"nose",man:"hand",pes:"foot",re:"new",ka:"for",ni:"with",fi:"or",soz:"worm",a:"positive",o:"negative",i:"person"};
+            var K={luya:"star",olum:"dark",osol:"moon",iluia:"love",oluia:"no one",rolua:"robot",royelei:"reflection",yelei:"same",koini:"present",ikon:"age",ikoyel:"young",ikoini:"middle aged",ikolei:"old",okon:"stop",iokon:"wait",iolum:"fear",oni:"without",uni:"emphatic with (not without)",nuyan:"sky / blue",nuyu:"ocean",nyelu:"water",nuin:"grass / green",solya:"yellow",onul:"black",luiad:"people",luian:"self",ilum:"magenta",aritiel:"listen",oluiakanul:"animal",onyelu:"anti-water",koyel:"past",kolei:"future"};
+            var FZ={"lum+yan":"luya","lum+ya":"luya","sol+yan":"solya","sol+ya":"solya"};
+            var PF={i:["i","of a person"],o:["o","opposite of"],u:["u","double negative of"],ro:["ro","artificial"],y:["y","my / self"]};
+            var SF={n:"relative",ni:"possessing",d:"plural",tiel:"action of"};
+            var pre=[],suf=[],saved=[];
+            function $(i){return document.getElementById(i)}
+            function g(x){return V[x]||K[x]||x}
+            function clip(w){return /[aeiouy]$/.test(w)?w:w.slice(0,-1)}
+            function fill(dl,o){$(dl).innerHTML=Object.keys(o).map(function(k){return'<option value="'+k+'">'+o[k]+"</option>"}).join("")}
+            fill("roots",Object.assign({},V,K));fill("nouns",{luia:"person",nul:"world",lua:"being",oku:"eye",ari:"ear",man:"hand",sol:"sun",luiad:"people",oluia:"no one",nyelu:"water",nuin:"grass"});
+            function btns(id,o,arr,pfx){$(id).innerHTML=Object.keys(o).map(function(k){return'<button data-k="'+k+'">'+(pfx?k+"-":"-"+k)+"</button>"}).join("");
+            $(id).onclick=function(e){var k=e.target.dataset&&e.target.dataset.k;if(k){arr.push(k);render()}}}
+            function chain(id,arr,pfx){var el=$(id);el.innerHTML=arr.map(function(k,i){return'<span data-i="'+i+'">'+(pfx?k+"-":"-"+k)+" ×</span>"}).join("");
+            el.onclick=function(e){var i=e.target.dataset&&e.target.dataset.i;if(i!==undefined){arr.splice(+i,1);render()}}}
+            function build(){var A=$("a").value.trim().toLowerCase(),B=$("b").value.trim().toLowerCase();if(!A)return null;
+            var core=A,parts=[A],mean=g(A),notes=[];
+            if(B){core=FZ[A+"+"+B]||clip(A)+B;parts=[A,B];mean=g(A)+" + "+g(B);if(FZ[A+"+"+B])notes.push("Frozen form.")}
+            var w=core;suf.forEach(function(s){w+=s;mean=SF[s]+" ("+mean+")"});
+            pre.forEach(function(p){if(p==="o"&&w[0]==="o")notes.push("o- before an o-initial word reads as oo. If you mean a double negative, use u- instead.");
+            if(p==="u")notes.push("u- stands for o[o + word], so the double negative does not collapse.");w=PF[p][0]+w;mean=PF[p][1]+" ("+mean+")"});
+            return{w:w,mean:mean,notes:notes,br:pre.map(function(p){return p+"-"}).concat(parts.join(" + ")).concat(suf.map(function(s){return"-"+s})).join(" · ")}}
+            function render(){chain("pc",pre,true);chain("sc2",suf,false);var r=build();
+            if(!r){$("ow").textContent="—";$("os").textContent="";$("ob").textContent="";$("om").textContent="";$("on").innerHTML="";return}
+            $("ow").textContent=r.w;$("os").textContent=sc(r.w);$("ob").textContent=r.br;$("om").textContent="Literal reading: "+r.mean;
+            var n=r.notes.slice();if(K[r.w])n.push("Already in the dictionary: "+K[r.w]+".");$("on").innerHTML=n.map(function(x){return'<div class="n">'+x+"</div>"}).join("")}
+            function sent(){var t=$("tm").value,s=$("sj").value.trim().toLowerCase(),a=$("ac2").value.trim().toLowerCase(),o=$("ob2").value.trim().toLowerCase(),b=$("bn").value.trim().toLowerCase();
+            var v=a?(/tiel$/.test(a)?a:a+"tiel"):"";if(v&&$("ng").checked)v="o"+v;
+            var ws=[t,s,v,o,b?"ka "+b:""].filter(Boolean);var gl=[t?{koyel:"(past)",kolei:"(future)"}[t]:"",s&&g(s),v&&($("ng").checked?"not ":"")+(a?g(a.replace(/tiel$/,""))+"-action":""),o&&g(o),b&&"for "+g(b)].filter(Boolean);
+            $("sw").textContent=ws.join(" ")||"—";$("ss").textContent=sc(ws.join(" "));$("sg").textContent=gl.join(" ")}
+            function listr(){$("list").value=saved.map(function(x){return x.w+"  "+sc(x.w)+"  — "+x.mean}).join("\n")}
+            btns("pb",PF,pre,true);btns("sb",SF,suf,false);
+            ["a","b"].forEach(function(i){$(i).oninput=render});["tm","sj","ac2","ob2","bn","ng"].forEach(function(i){$(i).oninput=sent;$(i).onchange=sent});
+            $("save").onclick=function(){var r=build();if(r){saved.push(r);listr()}};
+            $("clr").onclick=function(){pre.length=0;suf.length=0;$("a").value="";$("b").value="";render()};
+            $("cp").onclick=function(){try{navigator.clipboard.writeText($("list").value)}catch(e){$("list").select()}};
+            function tab(n){$("p1").hidden=n!==1;$("p2").hidden=n!==2;$("t1").className=n===1?"on":"";$("t2").className=n===2?"on":""}
+            $("t1").onclick=function(){tab(1)};$("t2").onclick=function(){tab(2)};
+            render();sent();
+        </script>
+    </body>
+</html>
