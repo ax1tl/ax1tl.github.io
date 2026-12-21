@@ -101,22 +101,25 @@ a:hover{
     display: grid;
     place-items: center;
     pointer-events: none;
-    transition: opacity 0.8s ease;
+    transition: all 0.1s ease;
 }
 #loader.done{ 
     opacity: 0; 
+    scale: 1.0;
 }
 #loader_img{
     max-width: 40vmin;
 }
 
-.preload .reveal{ opacity: 0; }
+.preload .reveal{ 
+    opacity: 0; 
+}
 .loaded .reveal{
-    animation: unblur 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+    animation: unblur 1s;
 }
 @keyframes unblur{
-    from{ opacity: 0; }
-    to  { opacity: 1; }
+    from{ opacity: 0;}
+    to  { opacity: 1;}
 }
 
 /* ======= OVERLAY ======= */

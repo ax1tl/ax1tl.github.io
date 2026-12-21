@@ -156,8 +156,8 @@
         (() => {
             const root = document.documentElement;
 
-            const LOAD_TIME = 1800; 
-            const FRAME_MS = 1800/28;
+            const LOAD_TIME = 10000; // just in case, should be 10 sec ( i added this because my internet cut out LMAO )
+            const FRAME_MS = 80;
             const FRAMES = 16;
             const DIR = 'images/loading/';
 
@@ -188,15 +188,23 @@
                 i = (i + 1) % FRAMES;
                 imgEl.src = frames[i];
             }, FRAME_MS);
-        
+
+            window.addEventListener("load", () => {
+                clearInterval(timer);
+                loader.classList.add('done');
+                reveal();
+                setTimeout(() => loader.remove(), 900);
+            });
+            
             setTimeout(() => {
                 clearInterval(timer);
                 loader.classList.add('done');
                 reveal();
                 setTimeout(() => loader.remove(), 900);
             }, LOAD_TIME);
+            
         })();
     </script>
 
-    <div id="version">built with love - version 6.10.2</div>
+    <div id="version">built with love - version 6.10.3</div>
 </html>
