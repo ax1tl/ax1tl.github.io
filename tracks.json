@@ -40,6 +40,14 @@
     "image": "/images/bg5.jpg"
   },
   {
+    "slug": "audio secret delta",
+    "title": "audio secret delta",
+    "description": "only the sounds i took over the 18 days",
+    "audio": "/audio/asdelta.mp3",
+    "version": "1",
+    "image": "/images/bg5.jpg"
+  },
+  {
     "slug": "kind",
     "title": "group stage 2.mp3",
     "description": "translation 1",
