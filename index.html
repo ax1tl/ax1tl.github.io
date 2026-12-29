@@ -84,7 +84,7 @@
                             </div>
                             <div class="main_early reveal" style="--i:3">
                                 <p class="m_header">:Early Access</p>
-                                <iframe style="border-radius: 24px" src="https://untitled.stream/embed/jHwJ36digwIq" width="100%" height="344" allowFullScreen="" allow="picture-in-picture" frameborder="0" loading="lazy"></iframe>
+
                             </div>
                         </div>
                     </div>
@@ -97,7 +97,8 @@
         <div class="badges">
             <a href="https://ax1tl.github.io/"><img src="88x31/88x31.png" alt="ax1tl"></a>
             <a href="https://ax1tl.github.io/"><img src="88x31/88x31 DARK.png" alt="ax1tl"></a>
-            <iframe src="//incr.easrng.net/badge?key=ax1tl" style="background: url(//incr.easrng.net/bg.gif); margin-right:5px; translate: 0px -6px;" title="increment badge" width="88" height="31" frameborder="0"></iframe>                
+            <!--<iframe src="//incr.easrng.net/badge?key=ax1tl" style="background: url(//incr.easrng.net/bg.gif); margin-right:5px; translate: 0px -6px;" title="increment badge" width="88" height="31" frameborder="0"></iframe>                
+        -->
             <a href="https://umbresp.cat/"><img src="https://umbresp.cat/badges/88x31.gif" alt="umbresp"></a>
             <a href="https://draconium.music"><img src="https://draconium.music/88x31.webp" alt="draconium"></a>
             <a href="https://meiqth.ing"><img src="https://meiqth.ing/sona/meiqthbutton.gif" alt="meiqth"></a>
@@ -115,7 +116,7 @@
     <script>
         const canvas = document.getElementById('noise_texture');
         const ctx = canvas.getContext('2d');
-        const scale = 2;
+        const scale = 3;
 
         function resizeCanvas() {
           canvas.width = window.innerWidth/scale;
@@ -152,6 +153,28 @@
 			document.execCommand('copy');
 			document.body.removeChild(el);
 		}
+
+        const times = [];
+
+        function refreshLoop() {
+            window.requestAnimationFrame(() => {
+                const now = performance.now();
+                while (times.length > 0 && times[0] <= now - 1000) {
+                    times.shift();
+                }
+                times.push(now);
+                if (times.length <= 30) {
+                    setTimeout(() => {
+                        if (times.length <= 30) {
+                            console.log('FPS dropped below 30');
+                        }
+                    }, 5000);
+                }
+                refreshLoop();
+            });
+        }
+
+        refreshLoop();
 
         (() => {
             const root = document.documentElement;
@@ -206,5 +229,5 @@
         })();
     </script>
 
-    <div id="version">built with love - version 6.10.3</div>
+    <div id="version">built with love - version 6.10.4</div>
 </html>

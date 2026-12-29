@@ -204,56 +204,7 @@ There is no formal word for most English subordinating conjunctions. “That hap
 
 *onyelu* means anti-water. It refers to the arson the old world order committed in an attempt to keep power.
 
-## 7. Common words to translate
-
-Filled so far: time *kon*, person *luia*, hand *man*, eye *oku*. Still open: way, day, thing, man, world (*nul*), life, part, child, woman, place, work, week, case, point, government, company, number, group, problem, fact.
-
-## 8. Changes made while restructuring
-
-1. **Right**: written *ley*, *lei* and *ikoley* in different places. Standardized to **lei**.
-2. **Time root**: the text derives *ikoley* from *ko*, but the table used *kon* in some words. Settled on root **ko**, with *kon* = *ko* + *n* (relative). Young is now *ikoyel* (was *ikonyel*) and middle aged is *ikoini* (was *ikoni*), which matches *koini* (present).
-3. **Dark**: the first table said *oum*, later sections said *olum*. Standardized to **olum**; fear is now *iolum* (was *ioum*).
-4. **With / without**: the text used *nin*, *onin* and *unin*, and the table used *ni* and *oni*. Standardized to **ni** and **oni**, which also matches *oni kon* (“without time”). “World without fear” is now *nul oni iolum* (was *nul unin ioum*). The *u* rule is rewritten around a double negative.
-5. **-ni section**: its example was a copy of the -n example. Replaced with *ini* = *i* + *ni*, which fits “center is the personification of possession.”
-6. **Below**: *yon* did not match the rule (*ya* → *yan*, so *yu* → *yun*). Changed to **yun**.
-7. **Grass and ocean**: the text gave *nuin* the script of *nuyu*. The table now has *nuin* for green/grass and *nuyu* (world bottom) for ocean.
-8. **Extra Vocab** and loose notes were moved into the sections above.
-
-## 9. Decisions
-
-- **Below**: *yun*. Bottom stays *yu*.
-- **Sky and blue**: one word, *nuyan*. There is no separate word for blue.
-- **Compound joining**: see section 5. *luya* and *solya* are frozen forms.
-- **Animal**: *oluia ka nul*, written *oluiakanul*.
-- **Listen**: *aritiel* (*ari* + *tiel*).
-- **u- prefix**: *uni* = o(oni), an emphatic “with.”
-- ***onyelu***: anti-water, a reference to the arson the old world order committed to keep power.
-- **Vowels**: *o* is soft only and *u* is hard only.
-- **y- before yel, ya, yu, yan**: intentional.
-- **Removed for now**: year (*ikonon*) and *nuyand*, to be revisited.
-
-## 10. Sentence structure (draft)
-
-**\[Time\] Subject Action \[Object\] \[ka Beneficiary\]**
-
-The order follows left–center–right: the doer on the left, the action in the center, the receiver on the right.
-
-- **Time** comes first. *koyel* marks the past and *kolei* the future. The present is unmarked.
-- **Action** is a noun plus *tiel*: *aritiel* (listen).
-- **Negation** is *o-* on the action: *oaritiel*.
-- **Plural** is *-d* on the noun: *luiad*.
-- **Beneficiary** follows the object after *ka* (“for”).
-- **Clauses** join with *ini* (and), *ata* (so), *oto* (but), *iti* (yet).
-
-| Luya | Meaning |
-| --- | --- |
-| koyel luia aritiel nul | A person listened to the world. |
-| luia oaritiel nul | A person does not listen to the world. |
-| kolei luiad aritiel nul ka luia | People will listen to the world for a person. |
-
-The [Luya Word Builder](luya.html) has a Sentences tab that assembles these. Still open: adjective placement, questions, and pronouns beyond *y*.
-
-## 11. Extra terms and broken ideas
+## Extra terms and broken ideas
 
 "pestiel nul" means foot action (kick) the world -> jump
 rolum  ᨂᨆᨀᨉᨖ  — artificial (light)
